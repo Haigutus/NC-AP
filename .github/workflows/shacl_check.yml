@@ -52,6 +52,6 @@ jobs:
             return 1
           }
           export -f check
-          find . -name '*SHACL*' \( -name '*.ttl' -o -name '*.rdf' \) -printf '%P\n' | sort > "$RUNNER_TEMP/files"
+          find . \( -path '*/SHACL/*' -o -name '*SHACL*' \) \( -name '*.ttl' -o -name '*.rdf' \) -printf '%P\n' | sort > "$RUNNER_TEMP/files"
           echo "$(wc -l < "$RUNNER_TEMP/files") SHACL files"
           xargs -d '\n' -P 4 -I{} bash -c 'check "$1"' _ {} < "$RUNNER_TEMP/files"
